@@ -1,0 +1,42 @@
+# ============================================================
+# 职场口语训练站 - Nginx 配置范本
+# 用法：复制本文件内容到 /etc/nginx/conf.d/workplace-english.conf
+#       （或 /etc/nginx/sites-available/ 下然后软链到 sites-enabled）
+# 修改后执行： sudo nginx -t && sudo systemctl reload nginx
+# ============================================================
+
+server {
+    # 监听端口（HTTP 用 80，HTTPS 用 443，见文末说明）
+    listen 80;
+
+    # 改成你的服务器公网 IP 或已解析的域名
+    server_name your-domain.com 1.2.3.4;
+
+    # 改成你实际上传解压后的目录
+    root /var/www/workplace-english;
+    index index.html;
+
+    # 单页应用兜底：找不到文件时回退到 index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # 静态资源缓存（js/css/html 不易变，缓存 7 天）
+    location ~* \.(js|css|html)$ {
+        expires 7d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # 关闭目录列表，避免暴露结构
+    autoindex off;
+
+    # 可选：限制上传目录（本站纯静态，无上传，可忽略）
+    # client_max_body_size 1m;
+}
+
+# ============================================================
+# 进阶：HTTPS（Let's Encrypt 免费证书）
+# 1) 安装 certbot： sudo apt install certbot python3-certbot-nginx
+# 2) 自动申请并改写配置： sudo certbot --nginx -d your-domain.com
+# 3) 证书自动续期已写入系统定时任务，无需手动管
+# ============================================================

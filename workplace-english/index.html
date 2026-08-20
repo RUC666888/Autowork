@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>职场口语训练站 · IT项目管理 / ERP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🏔️</span>
+      <div>
+        <div class="brand-title">职场口语训练站</div>
+        <div class="brand-sub">IT 项目管理 / ERP 模块 / 日常办公 / 海外项目 · 听说专项</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-btn active" data-view="home">诊断首页</button>
+      <button class="nav-btn" data-view="scenarios">口语场景库</button>
+      <button class="nav-btn" data-view="modules">ERP 模块</button>
+      <button class="nav-btn" data-view="listening">🎧 L4 听力沉浸</button>
+      <button class="nav-btn" data-view="speaking">🎭 L5 自由输出</button>
+      <button class="nav-btn" data-view="writing">✍️ L6 专业写作</button>
+      <button class="nav-btn" data-view="vocab">词汇卡</button>
+      <button class="nav-btn" data-view="drill">听说训练</button>
+      <button class="nav-btn" data-view="progress">我的进度</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- 视图由 JS 渲染 -->
+  </main>
+
+  <footer class="footer">
+    <span>青崖 · 为你搭的口语练习楼</span>
+    <span class="hint">提示：听音与跟读请在 Chrome / Edge 中打开，并允许麦克风权限</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="erp_modules.js"></script>
+  <script src="overseas.js"></script>
+  <script src="listening.js"></script>
+  <script src="speaking.js"></script>
+  <script src="writing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
